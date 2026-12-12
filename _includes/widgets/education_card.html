@@ -1,0 +1,22 @@
+<section class="content-section">
+    <h2>Education</h2>
+    <div class="affiliation-list">
+        {% for item in site.data.profile.education %}
+        <div class="affiliation-item">
+            {% if item.logo %}
+            <div class="affiliation-logo-wrap">
+                <img src="{{ item.logo | relative_url }}" alt="{{ item.name | strip_html }}" class="affiliation-logo">
+            </div>
+            {% endif %}
+            <div class="affiliation-body">
+                <div class="affiliation-title">{{ item.name }}</div>
+                <div class="affiliation-role">{{ item.position }}</div>
+                <div class="affiliation-meta">
+                    {% if item.location %}<span>{{ item.location }}</span>{% endif %}
+                    {% if item.date %}<span>{{ item.date }}</span>{% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>

@@ -1,0 +1,71 @@
+{% assign item = include.item %}
+{% assign primary_link = item.links.Paper %}
+{% if primary_link == nil %}
+    {% assign primary_link = item.links.Scholar %}
+{% endif %}
+{% assign venue_label = item.venue %}
+{% if venue_label == nil %}
+    {% assign venue_label = item.pub %}
+{% endif %}
+
+<article class="publication-entry">
+    {% if item.cover %}
+    <div class="publication-cover">
+        {% if primary_link %}
+        <a href="{{ primary_link }}" target="_blank">
+        {% endif %}
+            <div class="publication-cover-frame">
+                {% if venue_label %}
+                <span class="publication-venue-badge">{{ venue_label }}</span>
+                {% endif %}
+                <img src="{{ item.cover | relative_url }}" alt="{{ item.title }}" class="publication-cover-img">
+            </div>
+        {% if primary_link %}
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="publication-body">
+        <h3 class="publication-title">
+            {% if primary_link %}
+            <a href="{{ primary_link }}" target="_blank">{{ item.title }}</a>
+            {% else %}
+            {{ item.title }}
+            {% endif %}
+        </h3>
+        <p class="publication-authors">{% include widgets/author_list.html authors=item.authors %}</p>
+        <p class="publication-venue">
+            <i>{{ item.pub }}</i>{% if item.pub_date %}, {{ item.pub_date }}{% endif %} {{ item.pub_last }}
+        </p>
+        {% if item.abstract %}
+        <p class="publication-description">{{ item.abstract }}</p>
+        {% endif %}
+
+        {% if item.links %}
+        <div class="publication-links">
+            {% for link in item.links %}
+            {% if link[1].url %}
+            {% assign link_url = link[1].url %}
+            {% assign link_target = link[1].target %}
+            {% else %}
+            {% assign link_url = link[1] %}
+            {% assign link_target = "_blank" %}
+            {% endif %}
+            <a target="{{ link_target }}" href="{{ link_url }}">
+                {% if link[0] == "Code" %}
+                <i class="fab fa-github"></i>
+                {% elsif link[0] == "Prompt" %}
+                <i class="fas fa-terminal"></i>
+                {% elsif link[0] == "Paper" %}
+                <i class="fas fa-file-alt"></i>
+                {% else %}
+                <i class="fas fa-external-link-alt"></i>
+                {% endif %}
+                {{ link[0] }}
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</article>
